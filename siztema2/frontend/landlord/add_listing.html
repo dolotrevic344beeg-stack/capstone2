@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RentEase : Add Listing</title>
+  <style>
+    body.admin-page {
+      display: flex;
+      min-height: 100vh;
+      background-image: linear-gradient(180deg, #ffffff 0%, #f3f5ff 100%);
+      font-family: "Poppins", "Trebuchet MS", sans-serif;
+    }
+
+    /* Left-side Navbar */
+    .left-side-navbar {
+      width: 260px;
+      background-color: #4287f5;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      box-shadow: 6px 0 0 #1e3f8c;
+      border-right: 4px solid #1e3f8c;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+    }
+
+    .left-side-navbar h3 {
+      font-family: "Fredoka One", cursive;
+      font-size: 2em;
+      text-shadow: 2px 2px 0 #1e3f8c;
+      margin-bottom: 30px;
+    }
+
+    .left-side-navbar .selection {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 100%;
+    }
+
+    .left-side-navbar button {
+      background-color: #fff;
+      color: #1e3f8c;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1em;
+      box-shadow: 3px 3px 0 #1e3f8c;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .left-side-navbar button:hover {
+      background-color: #1e3f8c;
+      color: #fff;
+      box-shadow: 4px 4px 0 #0f224f;
+      transform: translate(-2px, -2px);
+    }
+
+    .left-side-navbar a {
+      text-decoration: none;
+      background-color: #1e3f8c;
+      color: #fff;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 20px;
+      margin-top: auto;
+      transition: all 0.3s ease;
+      box-shadow: 3px 3px 0 #0f224f;
+    }
+
+    .left-side-navbar a:hover {
+      background-color: #fff;
+      color: #1e3f8c;
+      box-shadow: 4px 4px 0 #1e3f8c;
+    }
+
+    /* Main content */
+    .main-container {
+      margin-left: 260px;
+      flex: 1;
+      padding: 60px;
+    }
+
+    .main-container h1 {
+      font-family: "Fredoka One", cursive;
+      color: #2c5eb5;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 0 #a7c4ff;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    /* Form Styles */
+    form.add-listing-form {
+      background-color: #fff;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    form.add-listing-form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #1e3f8c;
+    }
+
+    form.add-listing-form input,
+    form.add-listing-form select,
+    form.add-listing-form textarea {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      font-size: 1em;
+      transition: all 0.3s ease;
+    }
+
+    form.add-listing-form input:focus,
+    form.add-listing-form select:focus,
+    form.add-listing-form textarea:focus {
+      outline: none;
+      border-color: #4287f5;
+      box-shadow: 0 0 5px rgba(66,135,245,0.5);
+    }
+
+    form.add-listing-form input[type="file"] {
+      padding: 5px;
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 28px;
+    }
+
+    .toggle-switch input {
+      display: none;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      border-radius: 34px;
+      transition: 0.4s;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: 0.4s;
+    }
+
+    .toggle-switch input:checked + .slider {
+      background-color: #4287f5;
+    }
+
+    .toggle-switch input:checked + .slider:before {
+      transform: translateX(32px);
+    }
+
+    /* Custom select */
+    select.custom-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-color: #fff;
+      padding-right: 40px;
+      background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"><polygon points="0,0 12,0 6,6" style="fill:%234287f5"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 12px;
+    }
+
+    form.add-listing-form button.submit-btn {
+      background-color: #4287f5;
+      color: #fff;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1.1em;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 #1e3f8c;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    form.add-listing-form button.submit-btn:hover {
+      background-color: #1e3f8c;
+      box-shadow: 4px 4px 0 #0f224f;
+      transform: translate(-2px, -2px);
+    }
+
+    /* Image preview */
+    #imagePreview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    #imagePreview img {
+      width: 120px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid #ddd;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body class="admin-page">
+  <div class="left-side-navbar">
+    <h3 id="landlord-name">Landlord Name</h3>
+    <div class="selection">
+        <button onclick="window.location.href='add_listing.html'">Add Listings</button>
+        <button onclick="window.location.href='active_tenants.html'">Active Tenants</button>
+        <button onclick="window.location.href='room_list.html'">List of Rooms</button>
+        <button onclick="window.location.href='maintenance_req.html'">Maintenance Request</button>
+        <button onclick="window.location.href='messages.html'">Messages</button>
+        <button onclick="window.location.href='history.html'">History</button>
+        <button onclick="window.location.href='upcoming_due.html'">Upcoming Due Dates</button>
+    </div>
+      
+    <a href="#">Log out</a>
+  </div>
+
+  <div class="main-container">
+    <h1>Add New Listing</h1>
+
+    <form class="add-listing-form" enctype="multipart/form-data">
+      <label for="propertyName">Property Name</label>
+      <input type="text" id="propertyName" name="propertyName" placeholder="Enter building, condo, or studio name" required>
+
+      <label for="images">Upload Images</label>
+      <input type="file" id="images" name="images[]" multiple required>
+      <div id="imagePreview"></div>
+
+      <label for="price">Price (₱)</label>
+      <input type="number" id="price" name="price" placeholder="Enter price" required>
+
+      <label for="address">Address</label>
+      <textarea id="address" name="address" rows="2" placeholder="Enter property address" required></textarea>
+
+      <label>Pet Friendly</label>
+      <label class="toggle-switch">
+        <input type="checkbox" id="petFriendly" name="petFriendly">
+        <span class="slider"></span>
+      </label>
+
+      <label for="propertyType">Property Type</label>
+      <select id="propertyType" name="propertyType" class="custom-select" required>
+        <option value="">Select Type</option>
+        <option value="apartment">Apartment</option>
+        <option value="condo">Condominium</option>
+        <option value="house">House</option>
+        <option value="studio">Studio</option>
+      </select>
+
+      <label for="units">Number of Units</label>
+      <input type="number" id="units" name="units" placeholder="Enter number of units" required>
+
+      <label for="contact">Contact Number</label>
+      <input type="tel" id="contact" name="contact" placeholder="Enter contact number" required>
+
+      <button type="submit" class="submit-btn">Add Listing</button>
+    </form>
+  </div>
+
+  <script>
+    const imagesInput = document.getElementById('images');
+    const imagePreview = document.getElementById('imagePreview');
+
+    imagesInput.addEventListener('change', function() {
+      imagePreview.innerHTML = '';
+      const files = Array.from(this.files);
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          imagePreview.appendChild(img);
+        }
+        reader.readAsDataURL(file);
+      });
+    });
+  </script>
+</body>
+</html>

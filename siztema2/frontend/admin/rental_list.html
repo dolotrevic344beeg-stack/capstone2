@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rental List</title>
+    <style>
+      body.admin-page {
+        display: flex;
+        min-height: 100vh;
+        background-image: linear-gradient(180deg, #ffffff 0%, #f3f5ff 100%);
+        font-family: "Poppins", "Trebuchet MS", sans-serif;
+      }
+
+      /* Left-side Navbar */
+      .left-side-navbar {
+        width: 260px;
+        background-color: #4287f5;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 20px;
+        box-shadow: 6px 0 0 #1e3f8c;
+        border-right: 4px solid #1e3f8c;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+      }
+
+      .left-side-navbar h3 {
+        font-family: "Fredoka One", cursive;
+        font-size: 2em;
+        text-shadow: 2px 2px 0 #1e3f8c;
+        margin-bottom: 30px;
+      }
+
+      .left-side-navbar .selection {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+      }
+
+      .left-side-navbar button {
+        background-color: #fff;
+        color: #1e3f8c;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1em;
+        box-shadow: 3px 3px 0 #1e3f8c;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .left-side-navbar button:hover {
+        background-color: #1e3f8c;
+        color: #fff;
+        box-shadow: 4px 4px 0 #0f224f;
+        transform: translate(-2px, -2px);
+      }
+
+      .left-side-navbar a {
+        text-decoration: none;
+        background-color: #1e3f8c;
+        color: #fff;
+        font-weight: 600;
+        padding: 10px 20px;
+        border-radius: 20px;
+        margin-top: auto;
+        transition: all 0.3s ease;
+        box-shadow: 3px 3px 0 #0f224f;
+      }
+
+      .left-side-navbar a:hover {
+        background-color: #fff;
+        color: #1e3f8c;
+        box-shadow: 4px 4px 0 #1e3f8c;
+      }
+
+      /* Main content */
+      .main-container {
+        margin-left: 260px;
+        flex: 1;
+        padding: 60px;
+      }
+
+      .main-container h1 {
+        font-family: "Fredoka One", cursive;
+        color: #2c5eb5;
+        font-size: 2.5em;
+        text-shadow: 2px 2px 0 #a7c4ff;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      /* Add button */
+      .top-bar {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 20px;
+      }
+
+      .add-btn {
+        background-color: #4287f5;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1em;
+        cursor: pointer;
+        box-shadow: 3px 3px 0 #1e3f8c;
+        transition: all 0.3s ease;
+      }
+
+      .add-btn:hover {
+        background-color: #1e3f8c;
+        box-shadow: 4px 4px 0 #0f224f;
+        transform: translate(-2px, -2px);
+      }
+
+      /* Table Design */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #fff;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      th, td {
+        padding: 15px 20px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+        word-wrap: break-word;
+      }
+
+      th {
+        background-color: #4287f5;
+        color: #fff;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      tr:hover {
+        background-color: #f1f5ff;
+        transition: 0.3s;
+      }
+
+      td {
+        color: #333;
+      }
+
+      .rental-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 10px;
+        object-fit: cover;
+      }
+
+      .action-btn {
+        padding: 8px 14px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .edit-btn {
+        background-color: #4caf50;
+        color: #fff;
+      }
+
+      .delete-btn {
+        background-color: #f44336;
+        color: #fff;
+      }
+
+      .edit-btn:hover {
+        background-color: #45a049;
+      }
+
+      .delete-btn:hover {
+        background-color: #d32f2f;
+      }
+    </style>
+  </head>
+
+  <body class="admin-page">
+    <!-- Left-side Navbar -->
+    <div class="left-side-navbar">
+        <h3 id="admin-name">Admin</h3>
+        <div class="selection">
+            <button onclick="window.location.href='landlord_list.html'">Landlord List</button>
+            <button onclick="window.location.href='tenant_list.html'">Tenant List</button>
+            <button onclick="window.location.href='rental_list.html'">Rental List</button>
+            <button onclick="window.location.href='report_list.html'">Report List</button>
+        </div>
+        <a href="#">Log out</a>
+      </div>
+    <!-- Main Content -->
+    <div class="main-container">
+      <h1>Rental List</h1>
+
+      <div class="top-bar">
+        <button class="add-btn">+ Add Rental</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Property Name</th>
+            <th>Landlord Name</th>
+            <th>Address</th>
+            <th>Monthly Rent</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>001</td>
+            <td><img src="images/sample1.jpg" alt="Rental Image" class="rental-img"></td>
+            <td>Sunset Apartments</td>
+            <td>John Doe</td>
+            <td>123 Main St, Manila</td>
+            <td>₱15,000</td>
+            <td>Available</td>
+            <td>
+              <button class="action-btn edit-btn">Edit</button>
+              <button class="action-btn delete-btn">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <td>002</td>
+            <td><img src="images/sample2.jpg" alt="Rental Image" class="rental-img"></td>
+            <td>Greenview Residences</td>
+            <td>Jane Smith</td>
+            <td>45 Pine Ave, Cebu</td>
+            <td>₱12,000</td>
+            <td>Occupied</td>
+            <td>
+              <button class="action-btn edit-btn">Edit</button>
+              <button class="action-btn delete-btn">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>

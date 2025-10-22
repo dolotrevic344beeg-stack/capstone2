@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RentEase</title>
+  <link rel="stylesheet" href="ajstyles.css"/>
+</head>
+<body>
+  <header>
+    <h1>RentEase</h1>
+    <nav>
+      <a href="public_page.html">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <div class="upper-body">
+    <h2>Find your perfect place here in Pasay!</h2>
+    <p>RentEase helps landlords and tenants manage rental properties, agreements, and communication all in one place.</p>
+    <button>Get Started</button>
+  </div>
+
+  <div class="lower-body">
+    <h3>Get Home Recommendations</h3>
+    <p>Sign In for a more personalized experience.</p>
+    <button>Sign In</button>
+
+    <div class="rent-samples">
+      <div class="rent-card">
+        <img src="https://federalland.ph/app/uploads/2025/07/snapshot-of-the-bay-area-pasay-city-philippines.jpg.webp" alt="Apartment 1">
+        <div class="rent-info">
+          <h3>Studio Apartment</h3>
+          <p>₱8,000 / month</p>
+          <p>Location: Quezon City</p>
+        </div>
+      </div>
+    
+      <div class="rent-card">
+        <img src="images/room2.jpg" alt="Apartment 2">
+        <div class="rent-info">
+          <h3>2BR Apartment</h3>
+          <p>₱12,000 / month</p>
+          <p>Location: Makati</p>
+        </div>
+      </div>
+    
+      <div class="rent-card">
+        <img src="images/room3.jpg" alt="Apartment 3">
+        <div class="rent-info">
+          <h3>Condo Unit</h3>
+          <p>₱15,000 / month</p>
+          <p>Location: Taguig</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="about-section" id="about">
+    <h2>About RentEase</h2>
+    <p>
+      RentEase is a user-friendly rental management system designed for both landlords and tenants. 
+      It simplifies property listings, rental tracking, and communication — all in one convenient platform.
+    </p>
+  
+    <p>
+      Our goal is to make property renting easier, faster, and more transparent for everyone. 
+      Whether you’re managing multiple units or finding your next home, RentEase provides the tools you need.
+    </p>
+  </div>
+  <div class="contact-section" id="contact">
+    <h2>Contact Us</h2>
+    <p>We’d love to hear from you! Whether you have questions, feedback, or partnership inquiries, feel free to reach out.</p>
+  
+    <div class="contact-details">
+      <p><strong>Email:</strong> rentease@gmail.com</p>
+      <p><strong>Phone:</strong> +63 912 345 6789</p>
+      <p><strong>Location:</strong> Pasay City, Philippines</p>
+    </div>
+  
+    
+  </div>
+  <footer>
+    © 2025 RentEase | Designed with a vintage touch.
+  </footer>
+</body>
+<script>
+  document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      const yOffset = (window.innerHeight - target.offsetHeight) / 2; // center position
+      const y = target.getBoundingClientRect().top + window.scrollY - yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</html>

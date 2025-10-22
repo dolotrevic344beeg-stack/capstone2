@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upcoming Due Dates | RentEase</title>
+  <style>
+    /* --- GLOBAL STYLES --- */
+    body.admin-page {
+      display: flex;
+      min-height: 100vh;
+      background-image: linear-gradient(180deg, #ffffff 0%, #f3f5ff 100%);
+      font-family: "Poppins", "Trebuchet MS", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* --- LEFT SIDEBAR --- */
+    .left-side-navbar {
+      width: 260px;
+      background-color: #4287f5;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      box-shadow: 6px 0 0 #1e3f8c;
+      border-right: 4px solid #1e3f8c;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+    }
+
+    .left-side-navbar h3 {
+      font-family: "Fredoka One", cursive;
+      font-size: 2em;
+      text-shadow: 2px 2px 0 #1e3f8c;
+      margin-bottom: 30px;
+    }
+
+    .left-side-navbar .selection {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 100%;
+    }
+
+    .left-side-navbar button {
+      background-color: #fff;
+      color: #1e3f8c;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1em;
+      box-shadow: 3px 3px 0 #1e3f8c;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .left-side-navbar button:hover {
+      background-color: #1e3f8c;
+      color: #fff;
+      box-shadow: 4px 4px 0 #0f224f;
+      transform: translate(-2px, -2px);
+    }
+
+    .left-side-navbar a {
+      text-decoration: none;
+      background-color: #1e3f8c;
+      color: #fff;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 20px;
+      margin-top: auto;
+      transition: all 0.3s ease;
+      box-shadow: 3px 3px 0 #0f224f;
+    }
+
+    .left-side-navbar a:hover {
+      background-color: #fff;
+      color: #1e3f8c;
+      box-shadow: 4px 4px 0 #1e3f8c;
+    }
+
+    /* --- MAIN CONTENT --- */
+    .main-container {
+      margin-left: 260px;
+      flex: 1;
+      padding: 60px;
+    }
+
+    .main-container h1 {
+      font-family: "Fredoka One", cursive;
+      color: #2c5eb5;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 0 #a7c4ff;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    /* --- TABLE DESIGN --- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 15px 20px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #4287f5;
+      color: #fff;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    tr:hover {
+      background-color: #f1f5ff;
+      transition: 0.3s;
+    }
+
+    td {
+      color: #333;
+    }
+
+    .action-btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin: 2px;
+    }
+
+    .notify-btn {
+      background-color: #4caf50;
+      color: #fff;
+    }
+
+    .delete-btn {
+      background-color: #f44336;
+      color: #fff;
+    }
+
+    .notify-btn:hover {
+      background-color: #45a049;
+    }
+
+    .delete-btn:hover {
+      background-color: #d32f2f;
+    }
+  </style>
+</head>
+
+<body class="admin-page">
+  <div class="left-side-navbar">
+    <h3 id="landlord-name">Landlord Name</h3>
+    <div class="selection">
+      <button onclick="window.location.href='add_listing.html'">Add Listings</button>
+      <button onclick="window.location.href='active_tenants.html'">Active Tenants</button>
+      <button onclick="window.location.href='room_list.html'">List of Rooms</button>
+      <button onclick="window.location.href='maintenance_request.html'">Maintenance Request</button>
+      <button onclick="window.location.href='messages.html'">Messages</button>
+      <button onclick="window.location.href='history.html'">History</button>
+      <button onclick="window.location.href='upcoming_due.html'">Upcoming Due Dates</button>
+    </div>
+    <a href="#">Log out</a>
+  </div>
+
+  <div class="main-container">
+    <h1>Upcoming Due Dates</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tenant Name</th>
+          <th>Property</th>
+          <th>Due Date</th>
+          <th>Notified</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>001</td>
+          <td>Maria Santos</td>
+          <td>Studio Haven 3B</td>
+          <td>Oct 25, 2025</td>
+          <td class="notified">None</td>
+          <td>
+            <button class="action-btn notify-btn" onclick="notifyTenant(this)">Notify</button>
+            <button class="action-btn delete-btn" onclick="deleteRow(this)">Delete</button>
+          </td>
+        </tr>
+        <tr>
+          <td>002</td>
+          <td>Juan Dela Cruz</td>
+          <td>Blue Tower 201</td>
+          <td>Oct 28, 2025</td>
+          <td class="notified">None</td>
+          <td>
+            <button class="action-btn notify-btn" onclick="notifyTenant(this)">Notify</button>
+            <button class="action-btn delete-btn" onclick="deleteRow(this)">Delete</button>
+          </td>
+        </tr>
+        <tr>
+          <td>003</td>
+          <td>Ana Reyes</td>
+          <td>Comfort Suites 5A</td>
+          <td>Nov 2, 2025</td>
+          <td class="notified">None</td>
+          <td>
+            <button class="action-btn notify-btn" onclick="notifyTenant(this)">Notify</button>
+            <button class="action-btn delete-btn" onclick="deleteRow(this)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    function notifyTenant(button) {
+      const row = button.closest('tr');
+      const notifiedCell = row.querySelector('.notified');
+      notifiedCell.textContent = 'Notified';
+      button.disabled = true;
+      button.style.opacity = 0.6;
+    }
+
+    function deleteRow(button) {
+      const row = button.closest('tr');
+      row.remove();
+    }
+  </script>
+</body>
+</html>

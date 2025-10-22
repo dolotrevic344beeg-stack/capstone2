@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RentEase : Tenant Page</title>
+    <link rel="stylesheet" href="ajstyles.css" />
+  </head>
+  <body>
+    <header><!--this nav is for tenant and its different from admin and landlord navigation and its located at the top-->
+      <h1>RentEase</h1>
+      <nav class="nav-tenant">
+        <a href="#">Messages</a>
+        <a href="#">Favorites</a>
+        <a href="#">Request Maintenance</a>
+        <a href="#">Log out</a>
+      </nav>
+    </header>
+
+    <section class="upper-container">
+      <h2>Find your perfect place here in Pasay!</h2>
+      <p>
+        RentEase helps landlords and tenants manage rental properties,
+        agreements, and communication all in one place.
+      </p>
+      <div class="filters">
+        <input type="search" name="search" placeholder="Search a room..." />
+        <button type="submit">Search</button>
+
+        <select name="price">
+          <option value="">Price</option>
+          <option value="1000">₱1000</option>
+          <option value="2000">₱2000</option>
+          <option value="3000">₱3000</option>
+        </select>
+
+        <select name="property-type">
+          <option value="">Property Type</option>
+          <option value="apartment">Apartment</option>
+          <option value="room">Room</option>
+          <option value="condo">Condo</option>
+        </select>
+
+        <select name="petfriendly">
+          <option value="">Pet Friendly</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+
+        <select name="ratings">
+          <option value="">Ratings</option>
+          <option value="5">★★★★★</option>
+          <option value="4">★★★★☆</option>
+          <option value="3">★★★☆☆</option>
+        </select>
+
+        <select name="person-unit">
+          <option value="">Person Units</option>
+          <option value="1">1 Person</option>
+          <option value="2">2 Persons</option>
+          <option value="3">3 Persons</option>
+        </select>
+      </div>
+    </section>
+    <div class="lower-container"> <!--this is where the search product will display-->
+
+    </div>
+
+    <section class="recommendation-rooms"> <!--this is located at below the lower container-->
+      <h1>Recommendations</h1>
+      <div class="room-cards">
+        <div class="room-card">
+          <h3>Cozy Studio</h3>
+          <p>₱2,000/month · Near MRT</p>
+        </div>
+        <div class="room-card">
+          <h3>Pet-Friendly Room</h3>
+          <p>₱3,000/month · With balcony</p>
+        </div>
+      </div>
+    </section>
+  </body>
+  <script>
+    const searchButton = document.querySelector('.filters button');
+    const lowerContainer = document.querySelector('.lower-container');
+  
+    searchButton.addEventListener('click', (e) => {
+      e.preventDefault(); // prevent form submission if inside one
+      lowerContainer.classList.add('active');
+      lowerContainer.innerHTML = `
+        <h2>Showing search results...</h2>
+        <p>Your matching rooms will appear here.</p>
+      `;
+    });
+  </script>
+</html>

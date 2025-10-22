@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room List</title>
+  <style>
+    body.admin-page {
+      display: flex;
+      min-height: 100vh;
+      background-image: linear-gradient(180deg, #ffffff 0%, #f3f5ff 100%);
+      font-family: "Poppins", "Trebuchet MS", sans-serif;
+    }
+
+    /* Sidebar */
+    .left-side-navbar {
+      width: 260px;
+      background-color: #4287f5;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      box-shadow: 6px 0 0 #1e3f8c;
+      border-right: 4px solid #1e3f8c;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+    }
+
+    .left-side-navbar h3 {
+      font-family: "Fredoka One", cursive;
+      font-size: 2em;
+      text-shadow: 2px 2px 0 #1e3f8c;
+      margin-bottom: 30px;
+    }
+
+    .selection {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 100%;
+    }
+
+    .selection button {
+      background-color: #fff;
+      color: #1e3f8c;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1em;
+      box-shadow: 3px 3px 0 #1e3f8c;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .selection button:hover {
+      background-color: #1e3f8c;
+      color: #fff;
+      box-shadow: 4px 4px 0 #0f224f;
+      transform: translate(-2px, -2px);
+    }
+
+    .left-side-navbar a {
+      text-decoration: none;
+      background-color: #1e3f8c;
+      color: #fff;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 20px;
+      margin-top: auto;
+      transition: all 0.3s ease;
+      box-shadow: 3px 3px 0 #0f224f;
+    }
+
+    .left-side-navbar a:hover {
+      background-color: #fff;
+      color: #1e3f8c;
+      box-shadow: 4px 4px 0 #1e3f8c;
+    }
+
+    /* Main */
+    .main-container {
+      margin-left: 260px;
+      flex: 1;
+      padding: 60px;
+    }
+
+    .main-container h1 {
+      font-family: "Fredoka One", cursive;
+      color: #2c5eb5;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 0 #a7c4ff;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    /* Cards */
+    .room-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .room-card {
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .room-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .room-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .room-info {
+      padding: 20px;
+    }
+
+    .room-info h3 {
+      color: #1e3f8c;
+      margin-bottom: 10px;
+    }
+
+    .room-info p {
+      color: #444;
+      font-size: 0.95em;
+      margin-bottom: 6px;
+    }
+
+    .room-actions {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 20px 20px;
+      gap: 10px;
+    }
+
+    .action-btn {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .availed-btn { background-color: #4caf50; color: #fff; }
+    .hide-btn { background-color: #f0ad4e; color: #fff; }
+    .remove-btn { background-color: #f44336; color: #fff; }
+    .edit-btn { background-color: #4287f5; color: #fff; }
+
+    .action-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      width: 550px;
+      max-width: 95%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    .modal-content h2 {
+      margin-bottom: 20px;
+      color: #1e3f8c;
+      font-family: "Fredoka One", cursive;
+    }
+
+    .modal-content label {
+      font-weight: 600;
+      color: #333;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .modal-content input, .modal-content select, .modal-content textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      font-size: 1em;
+    }
+
+    .preview-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .thumbnail-container {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .thumbnail {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: 0.3s;
+    }
+
+    .thumbnail:hover {
+      border-color: #4287f5;
+      transform: scale(1.05);
+    }
+
+    .close-modal {
+      background-color: #f44336;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    .save-modal {
+      background-color: #4287f5;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="admin-page">
+  <div class="left-side-navbar">
+    <h3>Landlord</h3>
+    <div class="selection">
+        <button onclick="window.location.href='add_listing.html'">Add Listings</button>
+        <button onclick="window.location.href='active_tenants.html'">Active Tenants</button>
+        <button onclick="window.location.href='room_list.html'">List of Rooms</button>
+        <button onclick="window.location.href='maintenance_req.html'">Maintenance Request</button>
+        <button onclick="window.location.href='messages.html'">Messages</button>
+        <button onclick="window.location.href='history.html'">History</button>
+        <button onclick="window.location.href='upcoming_due.html'">Upcoming Due Dates</button>
+    </div>
+    <a href="#">Log out</a>
+  </div>
+
+  <div class="main-container">
+    <h1>Your Listings</h1>
+    <div class="room-cards">
+      <div class="room-card">
+        <img src="https://via.placeholder.com/400x250" alt="Room Image">
+        <div class="room-info">
+          <h3>Sunrise Apartment 302</h3>
+          <p><strong>Type:</strong> Studio</p>
+          <p><strong>Price:</strong> ₱15,000 / month</p>
+          <p><strong>Address:</strong> 123 Makati City</p>
+          <p><strong>Pet Friendly:</strong> Yes</p>
+        </div>
+        <div class="room-actions">
+          <button class="action-btn availed-btn">Mark as Availed</button>
+          <button class="action-btn hide-btn">Hide</button>
+          <button class="action-btn edit-btn" onclick="openModal()">Edit</button>
+          <button class="action-btn remove-btn">Remove</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal" id="editModal">
+    <div class="modal-content">
+      <h2>Edit Listing</h2>
+      <img id="previewImage" src="https://via.placeholder.com/400x250" class="preview-img" alt="Preview">
+
+      <div class="thumbnail-container" id="thumbnailContainer"></div>
+
+      <label for="roomImages">Upload New Images</label>
+      <input type="file" id="roomImages" accept="image/*" multiple onchange="previewMultiple(event)">
+      
+      <label>Building / Condo Name</label>
+      <input type="text" placeholder="Enter building name">
+
+      <label>Property Type</label>
+      <select>
+        <option>Studio</option>
+        <option>Apartment</option>
+        <option>Condo</option>
+        <option>Room</option>
+      </select>
+
+      <label>Price (₱)</label>
+      <input type="number" placeholder="15000">
+
+      <label>Address</label>
+      <textarea rows="2" placeholder="Enter full address"></textarea>
+
+      <label>Pet Friendly</label>
+      <select>
+        <option>Yes</option>
+        <option>No</option>
+      </select>
+
+      <div style="text-align: right;">
+        <button class="close-modal" onclick="closeModal()">Cancel</button>
+        <button class="save-modal">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById('editModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('editModal').style.display = 'none';
+    }
+
+    // Handle multiple preview images
+    function previewMultiple(event) {
+      const files = event.target.files;
+      const mainPreview = document.getElementById('previewImage');
+      const thumbnails = document.getElementById('thumbnailContainer');
+      thumbnails.innerHTML = ''; // Clear old thumbnails
+
+      if (files.length > 0) {
+        mainPreview.src = URL.createObjectURL(files[0]); // Set first image as main preview
+      }
+
+      Array.from(files).forEach((file, index) => {
+        const thumb = document.createElement('img');
+        thumb.classList.add('thumbnail');
+        thumb.src = URL.createObjectURL(file);
+        thumb.onclick = () => mainPreview.src = thumb.src;
+        thumbnails.appendChild(thumb);
+      });
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('editModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>

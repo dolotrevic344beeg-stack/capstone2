@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RentEase : Messages</title>
+  <style>
+    /* --- GLOBAL STYLE --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #ffffff 0%, #f3f5ff 100%);
+      display: flex;
+    }
+
+    /* --- SIDEBAR --- */
+    .left-side-navbar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100vh;
+      width: 250px;
+      background-color: #4287f5;
+      border-right: 4px solid #1e3f8c;
+      box-shadow: 6px 0 0 #1e3f8c;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .left-side-navbar h3 {
+      font-family: "Fredoka One", cursive;
+      color: #fff;
+      font-size: 1.8em;
+      text-shadow: 2px 2px 0 #1e3f8c;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .selection {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .selection button {
+      background-color: #ffffff;
+      color: #1e3f8c;
+      border: 2px solid #1e3f8c;
+      padding: 12px;
+      font-size: 1em;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 3px 3px 0 #1e3f8c;
+    }
+
+    .selection button:hover {
+      background-color: #1e3f8c;
+      color: #ffffff;
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 #0f224f;
+    }
+
+    .left-side-navbar a {
+      text-align: center;
+      background-color: #ff4d4d;
+      color: #fff;
+      font-weight: 600;
+      padding: 10px;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: 0.3s ease;
+      box-shadow: 3px 3px 0 #a02121;
+    }
+
+    .left-side-navbar a:hover {
+      background-color: #c0392b;
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 #661a1a;
+    }
+
+    /* --- MAIN CONTAINER --- */
+    .main-container {
+      margin-left: 270px;
+      padding: 40px;
+      width: calc(100% - 270px);
+      display: flex;
+      gap: 20px;
+      height: 100vh;
+    }
+
+    /* --- TENANT LIST --- */
+    .tenant-list {
+      width: 30%;
+      background: #fff;
+      border: 3px solid #1e3f8c;
+      border-radius: 15px;
+      box-shadow: 5px 5px 0 #1e3f8c;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .tenant-list h2 {
+      background-color: #1e3f8c;
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      font-size: 1.2em;
+    }
+
+    .tenant-list input {
+      border: none;
+      border-bottom: 2px solid #1e3f8c;
+      padding: 10px;
+      outline: none;
+      font-size: 1em;
+    }
+
+    .tenants {
+      overflow-y: auto;
+      flex-grow: 1;
+    }
+
+    .tenant {
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .tenant:hover,
+    .tenant.active {
+      background-color: #e3ecff;
+    }
+
+    /* --- CHAT AREA --- */
+    .chat-area {
+      width: 70%;
+      background: #fff;
+      border: 3px solid #1e3f8c;
+      border-radius: 15px;
+      box-shadow: 5px 5px 0 #1e3f8c;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      background-color: #1e3f8c;
+      color: white;
+      padding: 15px;
+      font-weight: 600;
+      font-size: 1.2em;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+
+    .chat-box {
+      flex-grow: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .message {
+      max-width: 70%;
+      padding: 10px 15px;
+      border-radius: 15px;
+      word-wrap: break-word;
+    }
+
+    .tenant-msg {
+      background-color: #e8edff;
+      align-self: flex-start;
+      border: 2px solid #a2b9ff;
+    }
+
+    .landlord-msg {
+      background-color: #d1e7ff;
+      align-self: flex-end;
+      border: 2px solid #5a8dee;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 2px solid #ccc;
+      padding: 10px;
+    }
+
+    .chat-input input {
+      flex-grow: 1;
+      border: 2px solid #1e3f8c;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 1em;
+      outline: none;
+    }
+
+    .chat-input button {
+      background-color: #4287f5;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-left: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      box-shadow: 3px 3px 0 #1e3f8c;
+    }
+
+    .chat-input button:hover {
+      background-color: #1e3f8c;
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 #0f224f;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- SIDEBAR -->
+  <div class="left-side-navbar">
+    <h3>Landlord Name</h3>
+    <div class="selection">
+        <button onclick="window.location.href='add_listing.html'">Add Listings</button>
+        <button onclick="window.location.href='active_tenants.html'">Active Tenants</button>
+        <button onclick="window.location.href='room_list.html'">List of Rooms</button>
+        <button onclick="window.location.href='maintenance_req.html'">Maintenance Request</button>
+        <button onclick="window.location.href='messages.html'">Messages</button>
+        <button onclick="window.location.href='history.html'">History</button>
+        <button onclick="window.location.href='upcoming_due.html'">Upcoming Due Dates</button>
+    </div>
+    <a href="#">Log out</a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-container">
+    <!-- TENANT LIST -->
+    <div class="tenant-list">
+      <h2>Tenants</h2>
+      <input type="text" id="searchTenant" placeholder="Search tenant...">
+      <div class="tenants" id="tenantList">
+        <div class="tenant active" data-tenant="John Doe">John Doe</div>
+        <div class="tenant" data-tenant="Jane Smith">Jane Smith</div>
+        <div class="tenant" data-tenant="Mark Johnson">Mark Johnson</div>
+      </div>
+    </div>
+
+    <!-- CHAT AREA -->
+    <div class="chat-area">
+      <div class="chat-header" id="chatHeader">Chat with John Doe</div>
+      <div class="chat-box" id="chatBox">
+        <div class="tenant-msg message">Hi, is the studio room still available?</div>
+        <div class="landlord-msg message">Yes! It’s still available. Would you like to schedule a visit?</div>
+        <div class="tenant-msg message">Sure, can I visit tomorrow at 10 AM?</div>
+      </div>
+      <div class="chat-input">
+        <input type="text" placeholder="Type a message...">
+        <button>Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tenant selection logic
+    const tenants = document.querySelectorAll('.tenant');
+    const chatHeader = document.getElementById('chatHeader');
+    const chatBox = document.getElementById('chatBox');
+    const searchTenant = document.getElementById('searchTenant');
+    const chatInput = document.querySelector('.chat-input input');
+    const sendBtn = document.querySelector('.chat-input button');
+  
+    const conversations = {
+      "John Doe": [
+        { sender: "tenant", text: "Hi, is the studio room still available?" },
+        { sender: "landlord", text: "Yes! It’s still available. Would you like to schedule a visit?" },
+        { sender: "tenant", text: "Sure, can I visit tomorrow at 10 AM?" }
+      ],
+      "Jane Smith": [
+        { sender: "tenant", text: "Hello, I already paid the rent yesterday!" },
+        { sender: "landlord", text: "Got it, thank you for the update Jane!" }
+      ],
+      "Mark Johnson": [
+        { sender: "tenant", text: "Good afternoon! The water pressure is a bit low." },
+        { sender: "landlord", text: "Thanks for letting me know, I’ll send maintenance to check." }
+      ]
+    };
+  
+    let currentTenant = "John Doe";
+  
+    tenants.forEach(t => {
+      t.addEventListener('click', () => {
+        tenants.forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        currentTenant = t.dataset.tenant;
+        chatHeader.textContent = `Chat with ${currentTenant}`;
+        loadConversation(currentTenant);
+      });
+    });
+  
+    function loadConversation(tenant) {
+      chatBox.innerHTML = "";
+      conversations[tenant].forEach(msg => {
+        const div = document.createElement('div');
+        div.classList.add('message', msg.sender === 'tenant' ? 'tenant-msg' : 'landlord-msg');
+        div.textContent = msg.text;
+        chatBox.appendChild(div);
+      });
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  
+    // Send message
+    sendBtn.addEventListener('click', () => {
+      const messageText = chatInput.value.trim();
+      if (messageText === "") return;
+      
+      const messageDiv = document.createElement('div');
+      messageDiv.classList.add('message', 'landlord-msg');
+      messageDiv.textContent = messageText;
+      chatBox.appendChild(messageDiv);
+      
+      // Add to conversations object
+      if (!conversations[currentTenant]) {
+        conversations[currentTenant] = [];
+      }
+      conversations[currentTenant].push({ sender: 'landlord', text: messageText });
+      
+      chatInput.value = "";
+      chatBox.scrollTop = chatBox.scrollHeight;
+    });
+  
+    // Optional: Send on Enter key
+    chatInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendBtn.click();
+    });
+  
+    // Search filter
+    searchTenant.addEventListener('input', () => {
+      const filter = searchTenant.value.toLowerCase();
+      tenants.forEach(t => {
+        t.style.display = t.textContent.toLowerCase().includes(filter) ? "" : "none";
+      });
+    });
+  
+    // Initial load
+    loadConversation(currentTenant);
+  </script>
+  
+</body>
+</html>

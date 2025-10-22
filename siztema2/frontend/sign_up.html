@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>RentEase : Sign Up</title>
+        <link rel="stylesheet" href="ajstyles.css">
+    </head>
+    <body>
+        <header>
+            <h1>RentEase</h1>
+            <nav>
+                <a href="public_page.html">Home</a>
+                <a href="public_page.html">About</a>
+                <a href="public_page.html">Contact</a>
+                <a href="login.html">Login</a>
+            </nav>
+        </header>
+        <div class="sign_up-form">
+            <h2>Welcome new user! Sign up to access the rental services in Pasay.</h2>
+            <form action="">
+                <label for="fullname">Full Name:</label>
+                <input type="text" name="fullname" placeholder="Full Name" required>
+                <label for="email">User Email:</label>
+                <input type="email" name="email" placeholder="Email" required>
+                <label for="address">Address:</label>
+                <input type="text" name="address" placeholder="Address" required>
+                <label for="contact">Contact:</label>
+                <input type="number" name="contact" placeholder="Contact No." maxlength="11" required>
+                <label for="personal-email">Personal Email:</label>
+                <input type="email" name="personal-email" placeholder="Personal Email" required>
+                <label for="password">Password:</label>
+                <input type="password" name="password" placeholder="Password" required>
+                <label for="role">Role:</label>
+                <select name="role" required>
+                    <option value="tenant">Tenant</option>
+                    <option value="landlord">Landlord</option>
+                </select>
+                <p>Already have an account? <a href="login.html">Log In</a></p>
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+        
+        <footer>
+            © 2025 RentEase | Classic Retro Login Page
+        </footer>
+    </body>
+</html>
